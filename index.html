@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 3 Plan Picker с Vuetify</title>
+
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body>
+
+    <div id="app">
+
+        <v-app style="background-color: #dbe5e7;">
+            <v-main>
+                <v-container class="py-10" style="max-width: 500px;">
+                    
+
+                    <div class="text-center mb-8">
+                        <h1 class="text-h3 font-weight-bold text-grey-darken-3 mb-2">Coffee Plans</h1>
+                        <p class="text-subtitle-1 text-grey-darken-1 lh-base">
+                            We travel the world to source the very best single origin coffee for you
+                        </p>
+                    </div>
+
+
+                    <plan-picker></plan-picker>
+
+                </v-container>
+            </v-main>
+        </v-app>
+    </div>
+
+
+    <script type="text/x-template" id="plan-template">
+        <v-card 
+            :variant="selected ? 'outlined' : 'flat'"
+            :color="selected ? 'primary' : 'surface'"
+            :style="selected ? 'border-width: 3px;' : ''"
+            class="pa-6 cursor-pointer custom-plan-card"
+            elevation="1"
+            @click="select"
+        >
+            <v-card-title class="pa-0 text-body-1 font-weight-bold" :class="selected ? 'text-primary' : 'text-grey-darken-3'">
+                {{ name }}
+            </v-card-title>
+        </v-card>
+    </script>
+
+    <script type="text/x-template" id="plan-picker-template">
+        <v-row dense direction="column" class="ga-4">
+            <v-col v-for="plan in plans" :key="plan" cols="12">
+                <plan
+                    :name="plan"
+                    :selected="plan === selectedPlan"
+                    @select="selectPlan"
+                ></plan>
+            </v-col>
+        </v-row>
+    </script>
+
+    <script src="https://unpkg.com"></script>
+    <script src="https://jsdelivr.net"></script>
+    <script src="app.js"></script>
+    <script src="https://unpkg.com"></script>
+    
+    <script src="https://jsdelivr.net"></script>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
